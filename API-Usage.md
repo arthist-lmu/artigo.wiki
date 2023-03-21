@@ -86,7 +86,7 @@ response = requests.post(
 data = response.json()
 job_id = data.get("job_id")
 
-if job_id :
+if job_id:
     done = False
     
     while not done:
