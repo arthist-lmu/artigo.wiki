@@ -59,7 +59,9 @@ The token that is returned as `user["key"]` can be utilized in the HTTP header f
 
 # Search
 
-For authorisation, please utilize the token that is returned by `user["key"]` during registration or login. Longer lasting queries return a `job_id` that can be utilized in subsequent queries to receive status updates.
+For authorisation, please utilize the token that is returned by `user["key"]` during registration or login.
+
+Longer lasting queries return a `job_id` that can be utilized in subsequent queries to receive status updates:
 
 ```python
 import time
@@ -111,3 +113,5 @@ if job_id:
             
 print(data)
 ```
+
+See https://api.artigo.org/schema/redoc/#tag/search for a list of all query parameters.
