@@ -14,13 +14,15 @@ response = requests.post(
     },
 )
 
-data = response.json()
+user = response.json()
 ```
 
-The token that is returned as `data["key"]` can be utilized in the HTTP header for all subsequent requests.
+The token that is returned as `user["key"]` can be utilized in the HTTP header for all subsequent requests.
 
 
 ## Logout
+
+For authorisation, please utilize the token that is returned by `user["key"]` during registration or login.
 
 ```python
 import requests
@@ -28,11 +30,9 @@ import requests
 response = requests.post(
     "https://api.artigo.org/auth/logout/",
     headers = {
-        "Authorization": f"Token {data['key']}",
+        "Authorization": f"Token {user['key']}",
     },
 )
-
-data = response.json()
 ```
 
 
@@ -51,10 +51,16 @@ response = requests.post(
     },
 )
 
-data = response.json()
+user = response.json()
 ```
 
-The token that is returned as `data["key"]` can be utilized in the HTTP header for all subsequent requests.
+The token that is returned as `user["key"]` can be utilized in the HTTP header for all subsequent requests.
 
 
 # Search
+
+For authorisation, please utilize the token that is returned by `user["key"]` during registration or login.
+
+```python
+
+```
