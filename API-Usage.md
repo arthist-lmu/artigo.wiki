@@ -70,15 +70,13 @@ import requests
 response = requests.post(
     "https://api.artigo.org/search/",
     json = {
-        "params": {
-            "query": [
-                {
-                    "name": "tags",
-                    "value": "cloud",
-                    "flag": "must",
-                },
-            ],
-        },
+        "query": [
+            {
+                "name": "tags",
+                "value": "cloud",
+                "flag": "must",
+            },
+        ],
     },
     headers = {
         "Authorization": f"Token {user['key']}",
@@ -95,9 +93,7 @@ if job_id:
         response = requests.post(
             "https://api.artigo.org/search/",
             json = {
-                "params": {
-                    "job_id": job_id,
-                },
+                "job_id": job_id,
             },
             headers = {
                 "Authorization": f"Token {user['key']}",
